@@ -1,0 +1,6 @@
+{
+  "name": "Kelyra",
+  "description": "Your private fortune teller — Paranormal role-play consultations, weton readings, and mystical guidance with 7 unique characters",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kelyra-admin-dashboard",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "TAHAP XXVIII (FASE 94, docs/RENCANA_BACKEND_UTAMA.md) -- konsol admin Kelyra, terpisah dari APK konsumen. Vite+TypeScript polos + Firebase Web SDK, bicara langsung ke proyek Firestore/Auth yang SAMA (kelyra-6b434) yang sudah dipakai app Android -- bukan sistem kedua yang terpisah.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "firebase": "^11.0.2"
+  }
+}

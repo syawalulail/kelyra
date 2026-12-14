@@ -1,0 +1,14 @@
+{
+  "name": "kelyra-firestore-rules-tests",
+  "private": true,
+  "type": "module",
+  "description": "TAHAP XXII (FASE 72, docs/RENCANA_BACKEND_UTAMA.md) -- pengujian aturan keamanan Firestore lewat Firebase Emulator Suite. Bukan bagian aplikasi Android, dijalankan manual saat aturan berubah.",
+  "scripts": {
+    "pretest": "node -e \"require('fs').copyFileSync('../docs/firestore.rules', './firestore.rules.local')\"",
+    "test": "npx --yes firebase-tools emulators:exec --only firestore \"node rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0"
+  }
+}

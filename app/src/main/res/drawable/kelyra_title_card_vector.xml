@@ -1,0 +1,138 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="400dp"
+    android:height="260dp"
+    android:viewportWidth="400"
+    android:viewportHeight="260">
+
+    <!-- Deep Midnight Nebula Canvas -->
+    <path
+        android:pathData="M0,0h400v260h-400z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="200"
+                android:startY="0"
+                android:endX="200"
+                android:endY="260"
+                android:startColor="#1E0738"
+                android:endColor="#0F031E" />
+        </aapt:attr>
+    </path>
+
+    <!-- Radial Violet Core Glow -->
+    <path
+        android:pathData="M0,0h400v260h-400z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="200"
+                android:centerY="120"
+                android:gradientRadius="180"
+                android:startColor="#6B21A8"
+                android:endColor="#00000000" />
+        </aapt:attr>
+    </path>
+
+    <!-- Warm Amber Radiant Beam -->
+    <path
+        android:pathData="M200,0 L260,260 L140,260 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="200"
+                android:startY="0"
+                android:endX="200"
+                android:endY="260"
+                android:startColor="#25FBBF24"
+                android:endColor="#00000000" />
+        </aapt:attr>
+    </path>
+
+    <!-- Decorative Sacred Geometry Outer Circles -->
+    <path
+        android:strokeColor="#30FBBF24"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M200,120 m-90,0 a90,90 0 1,0 180,0 a90,90 0 1,0 -180,0" />
+    <path
+        android:strokeColor="#25A855F7"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"
+        android:pathData="M200,120 m-115,0 a115,115 0 1,0 230,0 a115,115 0 1,0 -230,0" />
+    <path
+        android:strokeColor="#20C084FC"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"
+        android:pathData="M200,120 m-65,0 a65,65 0 1,0 130,0 a65,65 0 1,0 -130,0" />
+
+    <!-- Ambient Golden Constellation Stars -->
+    <path android:fillColor="#FFDF73" android:pathData="M60,40 L62,45 L67,47 L62,49 L60,54 L58,49 L53,47 L58,45 Z" />
+    <path android:fillColor="#FFDF73" android:pathData="M340,45 L341.5,49 L346,50.5 L341.5,52 L340,56 L338.5,52 L334,50.5 L338.5,49 Z" />
+    <path android:fillColor="#FFEAA7" android:pathData="M45,180 L46.5,183 L50,184.5 L46.5,186 L45,189 L43.5,186 L40,184.5 L43.5,183 Z" />
+    <path android:fillColor="#FFEAA7" android:pathData="M355,175 L356.5,178 L360,179.5 L356.5,181 L355,184 L353.5,181 L350,179.5 L353.5,178 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M110,65 A2,2 0 1,1 106,65 A2,2 0 1,1 110,65 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M295,70 A2,2 0 1,1 291,70 A2,2 0 1,1 295,70 Z" />
+    <path android:fillColor="#80E9D5FF" android:pathData="M80,120 A1.5,1.5 0 1,1 77,120 A1.5,1.5 0 1,1 80,120 Z" />
+    <path android:fillColor="#80E9D5FF" android:pathData="M320,125 A1.5,1.5 0 1,1 317,125 A1.5,1.5 0 1,1 320,125 Z" />
+
+    <!-- Center Cosmic Crystal Orb -->
+    <path
+        android:pathData="M200,70 C228,70 250,92 250,120 C250,148 228,170 200,170 C172,170 150,148 150,120 C150,92 172,70 200,70 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="200"
+                android:centerY="120"
+                android:gradientRadius="50"
+                android:startColor="#E879F9"
+                android:endColor="#4A044E" />
+        </aapt:attr>
+    </path>
+
+    <!-- Glowing Heart Constellation in Crystal Orb -->
+    <path
+        android:fillColor="#50F472B6"
+        android:pathData="M200,105 C192,97 180,101 180,113 C180,125 200,137 200,137 C200,137 220,125 220,113 C220,101 208,97 200,105 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M200,109 L188,105 L182,115 L190,125 L200,133 L210,125 L218,115 L212,105 Z M200,109 L200,133 M188,105 L200,121 L212,105" />
+
+    <path android:fillColor="#FEF08A" android:pathData="M200,109 A2.2,2.2 0 1,1 195.6,109 A2.2,2.2 0 1,1 200,109 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M188,105 A1.8,1.8 0 1,1 184.4,105 A1.8,1.8 0 1,1 188,105 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M212,105 A1.8,1.8 0 1,1 208.4,105 A1.8,1.8 0 1,1 212,105 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M200,133 A2.2,2.2 0 1,1 195.6,133 A2.2,2.2 0 1,1 200,133 Z" />
+
+    <!-- Crystal Orb Light Glint -->
+    <path
+        android:fillColor="#90FFFFFF"
+        android:pathData="M180,85 C190,78 210,78 220,85 C212,83 188,83 180,85 Z" />
+
+    <!-- Stylized Title Banner Ribbon at Bottom -->
+    <path
+        android:pathData="M80,205 C140,198 260,198 320,205 C330,225 320,245 320,245 L80,245 C80,245 70,225 80,205 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="200"
+                android:startY="200"
+                android:endX="200"
+                android:endY="245"
+                android:startColor="#6B21A8"
+                android:endColor="#2E0854" />
+        </aapt:attr>
+    </path>
+    <path
+        android:strokeColor="#FBBF24"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M80,205 C140,198 260,198 320,205 L320,245 L80,245 Z" />
+
+    <!-- Banner Sparkles -->
+    <path android:fillColor="#FBBF24" android:pathData="M100,225 L102,229 L106,230.5 L102,232 L100,236 L98,232 L94,230.5 L98,229 Z" />
+    <path android:fillColor="#FBBF24" android:pathData="M300,225 L301.5,229 L306,230.5 L301.5,232 L300,236 L298.5,232 L294,230.5 L298.5,229 Z" />
+
+</vector>

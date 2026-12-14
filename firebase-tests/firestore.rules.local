@@ -1,0 +1,208 @@
+// TAHAP XXII (FASE 72, docs/RENCANA_BACKEND_UTAMA.md) — aturan keamanan Firestore
+// LENGKAP, menggantikan draf FASE 41/TAHAP XVI yang cuma mencakup 2 koleksi cache.
+// Diverifikasi lewat Firebase Emulator Suite (firebase-tests/, dijalankan nyata
+// sesi ini, bukan cuma ditulis) -- lihat firebase-tests/rules.test.mjs untuk kasus
+// ujinya. Ditempel manual: Firebase Console -> Firestore Database -> tab "Rules"
+// -> timpa isinya -> Publish (proyek ini tidak punya firebase.json/CLI terpasang
+// permanen untuk auto-deploy).
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // FASE 72 Jebakan #3 -- admin PERTAMA WAJIB diset manual lewat Firebase
+    // Console/Admin SDK (kredensial pemilik proyek, melewati rules ini
+    // sepenuhnya). Aturan di bawah circular tanpa admin pertama, itu memang
+    // by design -- bukan bug.
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // ======================= Profil pengguna + subkoleksi (FASE 71, 79-82) =======================
+    match /users/{uid} {
+      // FASE 72 Jebakan #1 -- admin WAJIB bisa baca/tulis dokumen user LAIN
+      // (UserManagementAdminSection), bukan cuma dokumennya sendiri.
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+
+      // ⚠️ FASE 95 susulan (TAHAP XXVIII) -- BUG NYATA ditemukan & diperbaiki
+      // di sini, lewat pengujian emulator sungguhan (bukan diasumsikan benar
+      // dari FASE 72): `allow write` gabungan sebelumnya (create+update+delete
+      // jadi satu) membandingkan `request.resource.data.role ==
+      // resource.data.role` -- untuk PENDAFTARAN AKUN BARU (create pertama
+      // kali), dokumen belum ada sama sekali, `resource.data` bernilai null,
+      // dan membandingkannya melempar "Null value error" yang membuat
+      // SELURUH aturan dievaluasi GAGAL. Akibatnya: `AuthRepository.register()`
+      // (Android, FASE 71) dan pendaftaran lewat dashboard admin (FASE 95
+      // susulan) SAMA-SAMA gagal diam-diam pada langkah menulis profil --
+      // akun Firebase Auth-nya berhasil dibuat, tapi dokumen `users/{uid}`-nya
+      // ditolak PERMISSION_DENIED, SETIAP kali, untuk SETIAP pendaftaran baru.
+      // Tidak pernah ketahuan sebelumnya karena seluruh tes emulator FASE 72
+      // sampai FASE 93 memakai akun yang SUDAH di-seed (withSecurityRulesDisabled)
+      // -- cuma menguji UPDATE pada dokumen yang sudah ada, tidak pernah CREATE
+      // pertama kali. Diperbaiki dengan memisah `create` dari `update`:
+      allow create: if request.auth != null &&
+                    ((request.auth.uid == uid && request.resource.data.role == "user") || isAdmin());
+      // FASE 72 Jebakan #2 -- user biasa TIDAK BOLEH mengubah field role-nya
+      // sendiri (cegah promosi-diri); admin BOLEH mengubah role siapa pun.
+      // `resource.data` di sini AMAN diakses -- update HANYA berlaku untuk
+      // dokumen yang SUDAH ADA, beda dari create di atas.
+      allow update: if request.auth != null && (request.auth.uid == uid || isAdmin())
+                    && (request.resource.data.role == resource.data.role || isAdmin());
+      // FASE 73 -- penghapusan akun (jalur dalam-aplikasi) perlu menghapus
+      // dokumen profilnya SENDIRI.
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+
+      match /consultations/{id} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      match /chatMessages/{id} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      match /walletTransactions/{id} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      match /paymentOrders/{id} {
+        // ⚠️ FASE 102 susulan (TAHAP XXVIII) -- ditambah `|| isAdmin()`.
+        // Statistik pendapatan dashboard admin butuh `collectionGroup('paymentOrders')`
+        // lintas SEMUA pengguna -- Firestore mengevaluasi rules collection-group
+        // per dokumen dengan `uid` PATH SEGMEN masing-masing dokumen, jadi tanpa
+        // `isAdmin()` di sini, admin cuma bisa membaca paymentOrders miliknya
+        // SENDIRI lewat query lintas-pengguna (uid Firestore Auth admin cuma
+        // cocok dengan dokumen berpath uid dia sendiri) -- statistik jadi selalu
+        // kosong/salah, bukan galat yang kelihatan. `create`/`update`/`delete` di
+        // bawah SENGAJA TIDAK ditambah `isAdmin()` -- dashboard admin FASE 102
+        // cuma MEMBACA untuk statistik, tidak pernah menulis/mengubah order.
+        allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+        // Klien boleh MEMBUAT order (status awal PENDING), tapi TIDAK boleh
+        // menandai sukses sendiri -- itu wewenang Cloud Function lewat Admin
+        // SDK sesudah verifikasi webhook (FASE 87-90), yang melewati rules ini.
+        allow create: if request.auth != null && request.auth.uid == uid
+                      && request.resource.data.status == "PENDING";
+        allow update: if request.auth != null && request.auth.uid == uid
+                      && request.resource.data.status == resource.data.status;
+        // FASE 73 -- penghapusan akun (AuthRepository.deleteAccount) perlu
+        // membersihkan subkoleksi ini sebelum menghapus users/{uid} sendiri.
+        // Tanpa allow delete di sini, order lama pemilik akun jadi SAMPAH
+        // yang tidak bisa pernah dibersihkan -- Firestore tidak menghapus
+        // subkoleksi otomatis saat dokumen induk dihapus.
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // ⚠️ FASE 102 susulan (TAHAP XXVIII) -- TEMUAN NYATA lewat pengujian
+    // emulator sungguhan (bukan diasumsikan): rule bersarang `match /users/{uid}
+    // { match /paymentOrders/{id} { ... } } }` di atas TERNYATA tidak otomatis
+    // berlaku untuk query `collectionGroup('paymentOrders')` lintas-pengguna --
+    // Firestore menolaknya lewat aturan pemungkas `{document=**}` di bawah,
+    // BUKAN dievaluasi per-dokumen seperti diduga. Statistik pendapatan
+    // dashboard admin (FASE 102) butuh query collection-group yang sungguh
+    // bisa dievaluasi -- blok wildcard TERPISAH ini yang membukanya, cuma
+    // untuk admin, cuma baca (Firestore menggabungkan hasil OR semua match
+    // yang cocok -- blok ini TIDAK menggantikan rule bersarang di atas, yang
+    // tetap berlaku untuk akses pemilik langsung/create/update/delete).
+    match /{path=**}/paymentOrders/{id} {
+      allow read: if request.auth != null && isAdmin();
+    }
+
+    // ======================= Setelan & katalog, baca publik/tulis admin (FASE 74-78) =======================
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /dukuns/{dukunId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /knowledge/{unitId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /missions/{missionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /packages/{packageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // FASE 72 Jebakan #4 -- promoCodes TIDAK ikut pola baca-publik seragam di
+    // atas: get (satu kode yang SUDAH DIKETAHUI pengguna) boleh publik, tapi
+    // list (menjelajah/mengunduh SELURUH koleksi, termasuk kode belum rilis)
+    // cuma admin.
+    match /promoCodes/{code} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ======================= Kredensial pembayaran (susulan TAHAP XXVIII, 2026-09-03) =======================
+    // ⚠️ Permintaan pemilik proyek: "tidak ada setting server key di admin,
+    // analisa dan kerjakan" -- `config/global` TIDAK BISA dipakai untuk ini
+    // (publik, `midtransServerKey` selalu diredaksi kosong sebelum menulis
+    // ke sana, lihat komentar FASE 74 di atas). Koleksi BARU ini yang jadi
+    // tempatnya, DENGAN BATASAN JUJUR: baca WAJIB login (BUKAN admin-saja --
+    // checkout dilakukan pengguna BIASA, bukan cuma admin, jadi key
+    // sungguhan ini harus bisa dibaca siapa pun yang login supaya benar-benar
+    // terpakai saat checkout pengguna nyata, bukan cuma di perangkat admin
+    // sendiri), tulis cuma admin. Ini BUKAN rahasia server-only sungguhan --
+    // siapa pun berakun & buka DevTools bisa membacanya, levelnya SAMA
+    // dengan risiko kunci tertanam di APK yang didekompilasi (bukan
+    // regresi, tapi juga bukan solusi akhir -- solusi akhir butuh Cloud
+    // Function pembuat transaksi Snap di server, di luar cakupan susulan
+    // ini). Lihat `attachSecretsListener()` di `KelyraRepository.kt` untuk
+    // sisi baca Android, `admin-dashboard/src/secrets.ts` untuk sisi tulis.
+    match /secrets/{doc} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // ======================= Broadcast admin (FASE 102, TAHAP XXVIII) =======================
+    // ⚠️ Koleksi BARU -- app Android SAAT INI TIDAK PUNYA kode yang membaca
+    // koleksi ini sama sekali (`_notifications` Android murni StateFlow lokal,
+    // diaudit FASE 94: "di luar cakupan TAHAP XXI-XXVII manapun"). Menulis ke
+    // sini lewat dashboard admin TIDAK akan terlihat pengguna app manapun
+    // sampai app Android diperbarui dengan listener baru yang membacanya --
+    // rules ini cuma menyiapkan tempatnya (baca publik, sama pola dengan
+    // dukuns/knowledge/dst, supaya app nanti tidak perlu login untuk
+    // menampilkan broadcast), BUKAN klaim fitur ini sudah tersambung ke app.
+    match /broadcasts/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ======================= Cache AI lintas-pengguna, murni organik (TAHAP XXV) =======================
+    // Lapis 1 — Data Sekunder (Tahap 2), kunci dokumen: "{tanggalA}" atau
+    // "{tanggalA}__{tanggalB}" (format tanggal ISO "YYYY-MM-DD").
+    match /data_sekunder_cache/{docId} {
+      allow read: if true;
+      // Ditemukan lewat kritik-ulang 2026-09-01: draf lama TIDAK mewajibkan
+      // login sama sekali di sini (wajar sebelum ada Auth di proyek ini,
+      // sekarang celah nyata) -- request.auth != null adalah perbaikan minimum,
+      // BUKAN perlindungan penuh (App Check masih di luar cakupan, lihat plan doc).
+      allow write: if request.auth != null
+                   && request.resource.data.keys().hasOnly(['dataSekunderJson', 'versiPrompt', 'dibuatPada'])
+                   && request.resource.data.dataSekunderJson is string
+                   && request.resource.data.versiPrompt is int
+                   && request.resource.data.dibuatPada is timestamp;
+    }
+
+    // Lapis 2 — naskah utuh (Tahap 3), kunci dokumen: "{hostId}_{tanggal}_{gender}".
+    match /naskah_cache/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.resource.data.keys().hasOnly(['naskahJson', 'versiPrompt', 'dibuatPada'])
+                   && request.resource.data.naskahJson is string
+                   && request.resource.data.versiPrompt is int
+                   && request.resource.data.dibuatPada is timestamp;
+    }
+
+    // Semua koleksi lain: tertutup total, jaga-jaga kalau proyek Firebase ini nanti
+    // dipakai fitur lain juga.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,556 @@
+/* TAHAP XXVIII (FASE 94) -- gaya minimal, cocok dipertahankan sederhana
+   sepanjang dashboard ini murni form+tabel. Palet ringan mengikuti nuansa
+   ungu/emas Kelyra tanpa meniru aset brand APK secara mendetail. */
+:root {
+  --bg: #14101f;
+  --surface: #1f1930;
+  --border: #34294f;
+  --gold: #d4af6a;
+  --text: #f3ead9;
+  --muted: #a598bd;
+  --danger: #e08a7b;
+  --ok: #6fcf97;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+#app {
+  width: 100%;
+  max-width: 560px;
+}
+
+.kartu {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.baris:first-of-type {
+  border-top: none;
+}
+
+.status {
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.status.ok {
+  background: rgba(111, 207, 151, 0.15);
+  color: var(--ok);
+}
+
+.status.gagal {
+  background: rgba(224, 138, 123, 0.15);
+  color: var(--danger);
+}
+
+.status.menunggu {
+  background: rgba(165, 152, 189, 0.15);
+  color: var(--muted);
+}
+
+.catatan {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.catatan code,
+.sub code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* TAHAP XXVIII (FASE 95) -- elemen form login */
+.label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 14px 0 6px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.galat {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(224, 138, 123, 0.12);
+  border: 1px solid rgba(224, 138, 123, 0.35);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.tombol {
+  margin-top: 20px;
+  width: 100%;
+  padding: 11px;
+  background: var(--gold);
+  color: #14101f;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tombol:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tombol:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.tombol-keluar {
+  width: auto;
+  margin-top: 0;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.tombol-keluar:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.tautan {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tautan:hover {
+  text-decoration: underline;
+}
+
+/* TAHAP XXVIII (FASE 96) -- kerangka admin melebar (sidebar + konten),
+   beda dari kartu login/daftar yang sengaja sempit & terpusat. */
+#app.lebar {
+  max-width: 1180px;
+}
+
+.tata-admin {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+@media (max-width: 720px) {
+  .tata-admin {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nav-sisi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.nav-item-terpilih {
+  background: rgba(212, 175, 106, 0.12);
+  border-color: rgba(212, 175, 106, 0.35);
+  color: var(--gold);
+}
+
+.nav-item.segera {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.konten-admin {
+  min-width: 0;
+}
+
+.baris-judul-seksi {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.judul-seksi {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+/* ---- Katalog Dukun: grid kartu ---- */
+.grid-dukun {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.kartu-dukun {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kartu-dukun.nonaktif {
+  opacity: 0.55;
+}
+
+.kartu-dukun-atas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-dukun {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 1.1rem;
+}
+
+.avatar-dukun img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aksi-dukun {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tombol-mini {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-mini:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.tombol-mini-bahaya:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---- Basis Pengetahuan: daftar baris kaidah (FASE 97) ---- */
+.daftar-kaidah {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.baris-kaidah {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.baris-kaidah.nonaktif {
+  opacity: 0.55;
+}
+
+.baris-kaidah-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.baris-kaidah-atas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ---- Sub-tab (FASE 99, Misi & Paket) ---- */
+.sub-tab {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sub-tab-item {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 8px 4px;
+  margin-bottom: -1px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sub-tab-item:hover {
+  color: var(--text);
+}
+
+.sub-tab-terpilih {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ---- Setelan Pembayaran: bagian bisa dilipat (FASE 98) ---- */
+.detail-seksi {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.detail-seksi summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--gold);
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.detail-seksi summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  transition: transform 0.15s ease;
+}
+
+.detail-seksi[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.detail-seksi summary::-webkit-details-marker {
+  display: none;
+}
+
+.isi-detail {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.baris-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.baris-mapping {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+/* ---- Formulir tokoh dukun ---- */
+.seksi-form {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.seksi-form:first-of-type {
+  margin-top: 16px;
+}
+
+.label-seksi {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 16px;
+}
+
+.blok-label {
+  display: block;
+  margin-top: 12px;
+}
+
+.form-grid .label,
+.blok-label .label {
+  margin: 0 0 6px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 52px;
+  font-family: inherit;
+}
+
+.baris-warna {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-warna {
+  width: 40px;
+  height: 36px;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.preset-warna {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.titik-warna {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+.baris-checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.baris-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--gold);
+  width: 16px;
+  height: 16px;
+}
+
+.baris-tombol-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.baris-tombol-form .tombol {
+  margin-top: 0;
+}

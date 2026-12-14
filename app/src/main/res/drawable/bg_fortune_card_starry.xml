@@ -1,0 +1,202 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="400dp"
+    android:height="711dp"
+    android:viewportWidth="400"
+    android:viewportHeight="711">
+
+    <!-- Dark Mystic Background Gradient -->
+    <path
+        android:pathData="M0,0h400v711h-400z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="200"
+                android:startY="0"
+                android:endX="200"
+                android:endY="711">
+                <item android:offset="0.0" android:color="#FF0B0616" />
+                <item android:offset="0.3" android:color="#FF150A2A" />
+                <item android:offset="0.7" android:color="#FF0D051C" />
+                <item android:offset="1.0" android:color="#FF05020A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Deep Nebula Glow Top Center -->
+    <path
+        android:pathData="M200,80m-160,0a160,160 0,1 1,320 0a160,160 0,1 1,-320 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="200"
+                android:centerY="80"
+                android:gradientRadius="160">
+                <item android:offset="0.0" android:color="#288B5CF6" />
+                <item android:offset="0.6" android:color="#126D28D9" />
+                <item android:offset="1.0" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Warm Golden Aura Center Lower -->
+    <path
+        android:pathData="M200,450m-180,0a180,180 0,1 1,360 0a180,180 0,1 1,-360 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="200"
+                android:centerY="450"
+                android:gradientRadius="180">
+                <item android:offset="0.0" android:color="#1CF5B759" />
+                <item android:offset="0.5" android:color="#0D4C1D95" />
+                <item android:offset="1.0" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Sacred Celestial Orbit Ring (Golden Vector) -->
+    <path
+        android:pathData="M200,355m-140,0a140,140 0,1 1,280 0a140,140 0,1 1,-280 0"
+        android:strokeWidth="0.8"
+        android:strokeColor="#22F5B759"
+        android:strokeAlpha="0.4"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M200,355m-155,0a155,155 0,1 1,310 0a155,155 0,1 1,-310 0"
+        android:strokeWidth="0.5"
+        android:strokeColor="#188B5CF6"
+        android:strokeAlpha="0.3"
+        android:fillColor="#00000000" />
+
+    <!-- Delicate Constellation Lines -->
+    <path
+        android:pathData="M60,90 L95,120 L130,105 L165,140"
+        android:strokeWidth="0.6"
+        android:strokeColor="#33F5B759"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M250,80 L285,60 L330,85 L350,130"
+        android:strokeWidth="0.6"
+        android:strokeColor="#33C4B5FD"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M45,580 L80,610 L115,595 L140,640"
+        android:strokeWidth="0.6"
+        android:strokeColor="#33F5B759"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M260,620 L300,590 L345,615 L365,570"
+        android:strokeWidth="0.6"
+        android:strokeColor="#33C4B5FD"
+        android:fillColor="#00000000" />
+
+    <!-- Bright Four-Pointed Star Runes (✦) -->
+    <!-- Star 1: Top Left -->
+    <path
+        android:pathData="M60,90 Q60,82 60,75 Q60,82 60,90 Q68,90 75,90 Q68,90 60,90 Q60,98 60,105 Q60,98 60,90 Q52,90 45,90 Q52,90 60,90 Z"
+        android:fillColor="#FFF5B759"
+        android:fillAlpha="0.85" />
+    <path
+        android:pathData="M60,90m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- Star 2: Top Right -->
+    <path
+        android:pathData="M330,85 Q330,78 330,72 Q330,78 330,85 Q337,85 343,85 Q337,85 330,85 Q330,92 330,98 Q330,92 330,85 Q323,85 317,85 Q323,85 330,85 Z"
+        android:fillColor="#FFE9D5FF"
+        android:fillAlpha="0.9" />
+    <path
+        android:pathData="M330,85m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- Star 3: Upper Mid Right -->
+    <path
+        android:pathData="M350,130 Q350,125 350,120 Q350,125 350,130 Q355,130 360,130 Q355,130 350,130 Q350,135 350,140 Q350,135 350,130 Q345,130 340,130 Q345,130 350,130 Z"
+        android:fillColor="#FFF5B759"
+        android:fillAlpha="0.75" />
+
+    <!-- Star 4: Mid Left -->
+    <path
+        android:pathData="M35,260 Q35,254 35,248 Q35,254 35,260 Q41,260 47,260 Q41,260 35,260 Q35,266 35,272 Q35,266 35,260 Q29,260 23,260 Q29,260 35,260 Z"
+        android:fillColor="#FFDDD6FE"
+        android:fillAlpha="0.7" />
+
+    <!-- Star 5: Mid Right -->
+    <path
+        android:pathData="M370,320 Q370,314 370,308 Q370,314 370,320 Q376,320 382,320 Q376,320 370,320 Q370,326 370,332 Q370,326 370,320 Q364,320 358,320 Q364,320 370,320 Z"
+        android:fillColor="#FFF5B759"
+        android:fillAlpha="0.8" />
+
+    <!-- Star 6: Bottom Left -->
+    <path
+        android:pathData="M80,610 Q80,603 80,597 Q80,603 80,610 Q87,610 93,610 Q87,610 80,610 Q80,617 80,623 Q80,617 80,610 Q73,610 67,610 Q73,610 80,610 Z"
+        android:fillColor="#FFF5B759"
+        android:fillAlpha="0.85" />
+    <path
+        android:pathData="M80,610m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- Star 7: Bottom Right -->
+    <path
+        android:pathData="M345,615 Q345,608 345,602 Q345,608 345,615 Q352,615 358,615 Q352,615 345,615 Q345,622 345,628 Q345,622 345,615 Q338,615 332,615 Q338,615 345,615 Z"
+        android:fillColor="#FFC4B5FD"
+        android:fillAlpha="0.8" />
+
+    <!-- Subtle Star Dust Points (Golden and Diamond White) -->
+    <!-- Group 1: Top cluster -->
+    <path android:pathData="M95,120m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFF5B759" android:fillAlpha="0.8" />
+    <path android:pathData="M130,105m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.9" />
+    <path android:pathData="M165,140m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" android:fillColor="#FFD8B4FE" android:fillAlpha="0.7" />
+    <path android:pathData="M210,50m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" android:fillColor="#FFF5B759" android:fillAlpha="0.85" />
+    <path android:pathData="M250,80m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.75" />
+    <path android:pathData="M285,60m-1.4,0a1.4,1.4 0,1 1,2.8 0a1.4,1.4 0,1 1,-2.8 0" android:fillColor="#FFE9D5FF" android:fillAlpha="0.85" />
+    <path android:pathData="M175,95m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.6" />
+    <path android:pathData="M110,65m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" android:fillColor="#FFF5B759" android:fillAlpha="0.6" />
+
+    <!-- Group 2: Center Ambient Dust (Soft, low opacity to keep text readable) -->
+    <path android:pathData="M50,190m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" android:fillColor="#FFE9D5FF" android:fillAlpha="0.5" />
+    <path android:pathData="M355,220m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFF5B759" android:fillAlpha="0.6" />
+    <path android:pathData="M28,340m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.5" />
+    <path android:pathData="M380,420m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFD8B4FE" android:fillAlpha="0.6" />
+    <path android:pathData="M40,480m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" android:fillColor="#FFF5B759" android:fillAlpha="0.6" />
+    <path android:pathData="M360,510m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.5" />
+
+    <!-- Group 3: Bottom cluster -->
+    <path android:pathData="M45,580m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFE9D5FF" android:fillAlpha="0.75" />
+    <path android:pathData="M115,595m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" android:fillColor="#FFF5B759" android:fillAlpha="0.8" />
+    <path android:pathData="M140,640m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.85" />
+    <path android:pathData="M200,660m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFF5B759" android:fillAlpha="0.7" />
+    <path android:pathData="M260,620m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" android:fillColor="#FFD8B4FE" android:fillAlpha="0.75" />
+    <path android:pathData="M300,590m-1.4,0a1.4,1.4 0,1 1,2.8 0a1.4,1.4 0,1 1,-2.8 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.85" />
+    <path android:pathData="M365,570m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" android:fillColor="#FFF5B759" android:fillAlpha="0.8" />
+    <path android:pathData="M230,625m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" android:fillColor="#FFFFFFFF" android:fillAlpha="0.5" />
+
+    <!-- Corner Sacred Runes -->
+    <!-- Top-Left Rune Border Accent -->
+    <path
+        android:pathData="M16,36 L16,16 L36,16"
+        android:strokeWidth="1.5"
+        android:strokeColor="#66F5B759"
+        android:fillColor="#00000000" />
+    <!-- Top-Right Rune Border Accent -->
+    <path
+        android:pathData="M384,36 L384,16 L364,16"
+        android:strokeWidth="1.5"
+        android:strokeColor="#66F5B759"
+        android:fillColor="#00000000" />
+    <!-- Bottom-Left Rune Border Accent -->
+    <path
+        android:pathData="M16,675 L16,695 L36,695"
+        android:strokeWidth="1.5"
+        android:strokeColor="#66F5B759"
+        android:fillColor="#00000000" />
+    <!-- Bottom-Right Rune Border Accent -->
+    <path
+        android:pathData="M384,675 L384,695 L364,695"
+        android:strokeWidth="1.5"
+        android:strokeColor="#66F5B759"
+        android:fillColor="#00000000" />
+
+</vector>

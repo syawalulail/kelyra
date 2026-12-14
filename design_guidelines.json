@@ -1,0 +1,129 @@
+{
+  "project_overview": "Kelyra - Mystical self-discovery mobile web app + admin dashboard.",
+  "typography": {
+    "primary_font": "Nunito",
+    "secondary_font": "Nunito",
+    "headings": {
+      "family": "Nunito",
+      "weight": "font-black",
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "family": "Nunito",
+      "weight": "font-medium",
+      "tracking": "tracking-normal"
+    },
+    "guidelines": "Use Nunito throughout. For the mystical app, use larger, rounded, friendly but magical typography. For the admin dashboard, keep it clean and highly legible (text-sm to text-base). NO generic fonts like Inter."
+  },
+  "colors": {
+    "user_app_dark": {
+      "background": "#0B0712",
+      "surface": "#1A0F2E",
+      "primary": "#6A2C91",
+      "primary_glow": "#8B5CF6",
+      "accent_pink": "#FF6B97",
+      "accent_mint": "#2DD4BF",
+      "accent_gold": "#FFD166",
+      "text_primary": "#FFF3D6",
+      "text_secondary": "#A38BB5"
+    },
+    "admin_light": {
+      "background": "#FEFEFE",
+      "surface": "#FFFFFF",
+      "primary": "#6A2C91",
+      "text_primary": "#1A1B1E",
+      "text_secondary": "#64748B",
+      "border": "#E2E8F0",
+      "success": "#2DD4BF",
+      "warning": "#FFD166",
+      "danger": "#FF6B97"
+    }
+  },
+  "visual_enhancers": {
+    "user_app": "Glassmorphism for character cards (backdrop-blur-xl bg-[#6A2C91]/20 border border-[#8B5CF6]/30). Neon glow effects using drop-shadows on crystals and important buttons. Game-like rounded pill buttons with gradients (from #6A2C91 to #8B5CF6). Shimmering animations for the crystal token wallet.",
+    "admin_app": "Flat, clean design. 1px solid borders (border-slate-200). Subtle shadows for cards (shadow-sm). Strict semantic coloring."
+  },
+  "components": {
+    "user_app": {
+      "cards": "Dukun character cards should feel like mystical tarot cards. Vertical layout, magical abstract background image, glassmorphic overlay, bold typography.",
+      "buttons": "Pill-shaped (rounded-full), heavy padding (px-8 py-4), gradient backgrounds, inner shadow for tactile game-like feel.",
+      "inputs": "Shadcn inputs customized with dark backgrounds (bg-[#0B0712]/50), mint or violet focus rings."
+    },
+    "admin_app": {
+      "tables": "Shadcn standard tables, high contrast text, compact spacing.",
+      "cards": "White background, rounded-lg, 1px border.",
+      "sidebar": "Light gray background (#F8F9FA), active state using Plum Purple with 10% opacity."
+    }
+  },
+  "grids": {
+    "user_app": "Mobile-first single column, but on larger screens (tablet), a horizontal scrolling bento or a 2-column grid for Dukun characters. Generous gap (gap-6).",
+    "admin_app": "Strict dense grid. Sidebar (col-span-2) + Main Content (col-span-10). Data metrics in 3 or 4 column grids (gap-4)."
+  },
+  "layouts": {
+    "user_app": "Mobile app layout: fixed top header (with User Profile and Crystal Wallet Balance), scrollable main content, optional bottom navigation if needed. Everything heavily padded (p-4 to p-6).",
+    "admin_app": "Classic Dashboard Layout: Fixed left sidebar, top header for user/logout, scrollable main content area."
+  },
+  "motion": {
+    "general": "Smooth transitions for theme switching and page navigation.",
+    "user_app": "Micro-interactions on Dukun cards (slight lift -translate-y-2, scale up 1.02, border glow on hover/active). Floating animations for crystal icons (translate-y up and down infinitely).",
+    "admin_app": "Minimal. Fast transitions (150ms ease) for hover states on rows and buttons."
+  },
+  "accessibility": {
+    "contrast": "Ensure #FFF3D6 text meets contrast on #1A0F2E and #0B0712. Use text-shadow if placing text over magical abstract backgrounds.",
+    "testing": "All interactive elements MUST include data-testid. Examples: data-testid='dukun-card', data-testid='buy-tokens-btn', data-testid='admin-knowledge-table'."
+  },
+  "media": {
+    "icons": "Use lucide-react. User app: Sparkles, Moon, Star, Wallet, History. Admin app: Database, Users, Settings."
+  },
+  "3d_libraries": {
+    "recommendation": "Use framer-motion for smooth 2D magical interactions (floating cards, glowing pulses). tsparticles can be used for a subtle magical dust background in the User App if performance permits.",
+    "installation": "yarn add framer-motion lucide-react clsx tailwind-merge"
+  },
+  "image_urls": {
+    "abstract_purple_magic": {
+      "url": "https://images.unsplash.com/photo-1673526759327-54f1f5b27322?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxwdXJwbGUlMjBtYWdpY2FsJTIwYWJzdHJhY3QlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4NjcyNDc5OHww&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract purple background, great for Dukun card backgrounds or Hero banner."
+    },
+    "crystal_ball": {
+      "url": "https://images.unsplash.com/photo-1508970057347-0524a45ebdff?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxnbG93aW5nJTIwY3J5c3RhbCUyMGJhbGwlMjBkYXJrJTIwbXlzdGljYWx8ZW58MHx8fHwxNzg2NzI0Nzk4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Glowing plasma/crystal ball for the consultation loading screen or main AI feature."
+    },
+    "tarot_cards": {
+      "url": "https://images.unsplash.com/photo-1671013033034-5ea58e9c5008?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHx0YXJvdCUyMGNhcmRzJTIwbWFnaWNhbCUyMGdsb3dpbmd8ZW58MHx8fHwxNzg2NzI0Nzk4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Tarot cards setting the scene for self-discovery readings."
+    },
+    "candle_lit_room": {
+      "url": "https://images.unsplash.com/photo-1706636875248-e0d4fe6c121e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHw0fHxjYW5kbGUlMjBsaXQlMjB3YXJtJTIwZGFyayUyMHJvb218ZW58MHx8fHwxNzg2NzI0Nzk4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Warm candle lit atmosphere to set the 'Padepokan' vibe."
+    },
+    "golden_tokens": {
+      "url": "https://images.unsplash.com/photo-1586974710160-55f48f417990?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxzaGltbWVyaW5nJTIwZ29sZGVuJTIwY29pbnMlMjB0b2tlbnN8ZW58MHx8fHwxNzg2NzI0Nzk4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Tokens for the wallet store packages."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Create two entirely separate layouts/themes: one for the user-facing app (Dark/Padepokan) and one for the Admin Dashboard (Light/Clean).",
+    "Use Tailwind's `dark` class toggle strategically, or build distinct routes (e.g., `/` for user app which forces dark mode colors, and `/admin` which forces light mode colors).",
+    "Implement the User App with a mobile-first, game-like UI: heavy padding, large rounded buttons, glassmorphic cards (Dukun characters), and floating token balances.",
+    "For the 7 Dukun characters, represent them as a horizontal or vertical list of beautifully styled cards (like Tarot cards). Since we don't have exact character illustrations, use the 'abstract_purple_magic' image as a card background, overlaying text with strong contrast.",
+    "Implement bilingual support (ID/EN) using a context or simple state. The language switcher should be prominent in the user app (e.g., top right).",
+    "Admin dashboard MUST look like a professional SaaS tool, strictly utilizing #FEFEFE background, #1A1B1E text, and the brand colors only for interactive accents.",
+    "Use standard Shadcn components for complex interactions (Date Picker for birth date input, Tables for admin, Forms for auth). Heavily restyle the Shadcn components for the user app to match the dark mystical theme.",
+    "DO NOT use raw HTML `<select>` or `<input type='date'>`. Always use Shadcn.",
+    "Implement the consultation flow smoothly: User selects Dukun -> enters birth date -> loading state with crystal ball image -> reveals styled result.",
+    "DO NOT use complete `transparent` background in header, overlays, any surface that has content under it. Example: Dropdown with transparent background."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid generic 'AI slop' aesthetics. No boring centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons. Use lucide-react instead.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Use `sonner` for toasts.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute to facilitate robust automated testing."
+  ]
+}

@@ -1,0 +1,152 @@
+<!--
+  TAHAP XXII (FASE 73, docs/RENCANA_BACKEND_UTAMA.md) — Standar Play Store.
+
+  Jalur WEB penghapusan akun (satu dari DUA jalur wajib kebijakan Google Play,
+  jalur satunya tombol "Hapus Akun" di ProfileScreen dalam aplikasi). Halaman
+  ini untuk pengguna yang SUDAH UNINSTALL atau tidak bisa mengakses aplikasinya
+  lagi, jadi harus bisa dibuka TANPA install app -- statis, tanpa dependensi
+  eksternal, aman dihost lewat Firebase Hosting (proyek Firebase yang sama,
+  tidak perlu domain terpisah).
+
+  ⚠️ BELUM DI-DEPLOY. Isi placeholder [ALAMAT_EMAIL_DUKUNGAN] dan
+  [NAMA_PENGEMBANG] di bawah dengan yang sungguhan sebelum:
+  1. `firebase deploy --only hosting` (butuh `firebase init hosting` dulu,
+     arahkan direktori publik ke folder berisi berkas ini).
+  2. Tempel URL hasil deploy ke `PaymentGatewaySettings.accountDeletionWebUrl`
+     lewat dashboard admin.
+  3. Daftarkan URL yang sama di Play Console -> App content -> Data safety
+     sebagai tautan penghapusan akun.
+
+  Jalur permintaan di bawah memakai EMAIL (mailto:), bukan formulir web aktif --
+  kebijakan Google Play mengizinkan ini (proses jelas & bisa ditindaklanjuti),
+  formulir self-service otomatis butuh Cloud Function (TAHAP XXVI, sengaja
+  ditunda) untuk benar-benar mengeksekusi hapus dari sisi server.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hapus Akun Kelyra</title>
+<style>
+  :root {
+    --bg: #0f0b1a;
+    --surface: #1a1430;
+    --border: #35294f;
+    --gold: #d4af6a;
+    --cream: #f3ead9;
+    --muted: #a598bd;
+    --coral: #e08a7b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "Segoe UI", -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+  }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin-top: 0;
+  }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  a { color: var(--gold); }
+  .cta {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 20px;
+    background: var(--gold);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .warn {
+    border-left: 3px solid var(--coral);
+    padding-left: 14px;
+    color: var(--coral);
+    font-size: 0.9rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Permintaan Hapus Akun Kelyra</h1>
+  <p class="subtitle">Aplikasi: Kelyra — Padepokan Konsultasi Spiritual &middot; Pengembang: [NAMA_PENGEMBANG]</p>
+
+  <section>
+    <h2>Cara meminta penghapusan</h2>
+    <p>
+      Kirim email ke
+      <a href="mailto:[ALAMAT_EMAIL_DUKUNGAN]?subject=Hapus%20Akun%20Kelyra">[ALAMAT_EMAIL_DUKUNGAN]</a>
+      dari alamat email yang terdaftar di akun Kelyra Anda, dengan subjek
+      <strong>"Hapus Akun Kelyra"</strong>. Sertakan email akun yang ingin dihapus.
+    </p>
+    <a class="cta" href="mailto:[ALAMAT_EMAIL_DUKUNGAN]?subject=Hapus%20Akun%20Kelyra&amp;body=Email%20akun%20yang%20ingin%20dihapus%3A%20">
+      Kirim Permintaan Hapus Akun
+    </a>
+    <p style="margin-top:14px; color: var(--muted); font-size: 0.85rem;">
+      Punya aplikasinya masih terpasang? Anda juga bisa menghapus akun langsung
+      dari dalam app: buka <strong>Profil → Hapus Akun</strong>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Apa yang dihapus</h2>
+    <ul>
+      <li>Profil akun (nama, email, peran, saldo tiket &amp; kristal)</li>
+      <li>Seluruh riwayat bacaan/konsultasi</li>
+      <li>Seluruh chat lanjutan</li>
+      <li>Riwayat transaksi tiket/kristal</li>
+      <li>Riwayat order pembelian kristal</li>
+    </ul>
+    <p class="warn">
+      Tindakan ini permanen dan tidak bisa dibatalkan setelah diproses.
+    </p>
+  </section>
+
+  <section>
+    <h2>Waktu pemrosesan</h2>
+    <p>
+      Permintaan lewat email diproses manual oleh tim kami, paling lambat
+      <strong>30 hari kerja</strong> sejak permintaan diterima. Penghapusan
+      lewat tombol di dalam aplikasi berlaku seketika.
+    </p>
+  </section>
+
+  <footer>
+    Kelyra &middot; <a href="mailto:[ALAMAT_EMAIL_DUKUNGAN]">[ALAMAT_EMAIL_DUKUNGAN]</a>
+  </footer>
+</main>
+</body>
+</html>

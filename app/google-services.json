@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "273107913416",
+    "project_id": "kelyra-6b434",
+    "storage_bucket": "kelyra-6b434.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273107913416:android:ea1bf1bbf5ec654b8cf3fd",
+        "android_client_info": {
+          "package_name": "com.aistudio.kelyra.mryqza"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "273107913416-mu4es6js2nqccg8qku05ladju3v21vak.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.kelyra.mryqza",
+            "certificate_hash": "b21e18b795860dfa402871f2355365a28dfcad57"
+          }
+        },
+        {
+          "client_id": "273107913416-ciagoetm2d0hna2np946t6cmocc8utug.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCy2MilQVhOeb_vbkH5LDJ0jwQjj3A6RRU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "273107913416-ciagoetm2d0hna2np946t6cmocc8utug.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

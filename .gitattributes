@@ -1,0 +1,40 @@
+# ============================================================
+# Akhiran baris  -- WAJIB LF
+# ============================================================
+# Mesin ini punya core.autocrlf=true, yang akan menulis ulang seluruh berkas
+# jadi CRLF pada checkout berikutnya. Seluruh basis kode ini LF-only dan
+# dipelihara begitu dengan sengaja; berkas ini menimpa pengaturan itu tanpa
+# perlu mengubah konfigurasi git siapa pun, dan ikut terbawa bersama repo.
+* text=auto eol=lf
+
+# gradlew WAJIB LF -- kalau jadi CRLF, shell di Linux/macOS menolaknya
+# dengan "bad interpreter".
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Satu-satunya yang memang wajib CRLF.
+gradlew.bat text eol=crlf
+*.cmd text eol=crlf
+
+# ============================================================
+# Biner -- jangan disentuh normalisasi apa pun
+# ============================================================
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.keystore binary
+*.jks binary
+*.zip binary
+*.docx binary
+*.xlsx binary

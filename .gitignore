@@ -1,0 +1,81 @@
+# ============================================================
+# Rahasia & kredensial  (pola asli, dipertahankan)
+# ============================================================
+.env
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
+
+# Kredensial akun uji sungguhan (email + kata sandi admin).
+# PRD.md di folder yang sama TETAP dilacak -- itu dokumen, bukan rahasia.
+memory/test_credentials.md
+
+# Kunci penandatanganan Android -- jangan pernah masuk riwayat.
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# Kunci akun layanan Firebase/Google (BEDA dari google-services.json).
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# ============================================================
+# Hasil build  (346 MB di app/build saja)
+# ============================================================
+build/
+out/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+local.properties
+
+# ============================================================
+# Node  (admin-dashboard 170 MB + firebase-tests 123 MB)
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+coverage/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+
+# ============================================================
+# IDE & sistem operasi
+# ============================================================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# SENGAJA TIDAK DIKECUALIKAN
+# ============================================================
+# app/google-services.json  -- dibutuhkan supaya proyek bisa dibangun.
+#   Kunci di dalamnya adalah kunci Android Firebase yang MEMANG publik secara
+#   rancangan (ikut terkirim di dalam setiap APK dan bisa diekstrak siapa pun).
+#   Pengamannya bukan kerahasiaan berkas ini, melainkan Firestore Security Rules
+#   dan pembatasan kunci di Google Cloud Console.
+#   Tinjau ulang keputusan ini kalau repo ini suatu saat didorong ke remote publik.
+#
+# GEMINI_API_KEY / DEEPSEEK_API_KEY tidak pernah ada di repo -- keduanya dibaca
+#   dari environment variable saat build (app/build.gradle.kts), dan string
+#   "AIzaSy_Kelyra_Spiritual_Oracle_Engine_Key" yang tersebar di kode adalah
+#   PLACEHOLDER palsu, bukan kunci sungguhan.

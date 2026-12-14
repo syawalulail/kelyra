@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive icon foreground layer. Previously a hand-drawn vector recreation of the
+  mascot; now the real official artwork (res/drawable-nodpi/kelyra_mascot_icon.png).
+
+  kelyra_mascot_icon.png is itself already composed like a finished app icon (rounded
+  square, character filling most of the frame, small transparent margin baked in), so
+  only a small extra inset is used here — just enough to keep it from touching the very
+  edge of the adaptive-icon canvas before the OS applies its mask shape (circle,
+  squircle, rounded square, etc).
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/kelyra_mascot_icon"
+    android:insetLeft="6%"
+    android:insetTop="6%"
+    android:insetRight="6%"
+    android:insetBottom="6%" />
